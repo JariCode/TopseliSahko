@@ -7,11 +7,15 @@ type Props = {
 // Tietoa ja tietosuoja -ikkuna. Näytetään vain, kun se on auki (App päättää).
 export function Tietoa({ onSulje }: Props) {
   const dialogi = useRef<HTMLDialogElement>(null)
+  const otsikko = useRef<HTMLHeadingElement>(null)
   const otsikkoId = useId()
 
   useEffect(() => {
     const d = dialogi.current
     if (d && !d.open) d.showModal()
+    // Kohdistus otsikkoon: muuten selain kohdistaa ensimmäiseen linkkiin, ja
+    // ruudunlukija aloittaa lukemisen ikkunan alusta.
+    otsikko.current?.focus()
     return () => d?.close()
   }, [])
 
@@ -25,7 +29,9 @@ export function Tietoa({ onSulje }: Props) {
         onSulje()
       }}
     >
-      <h2 id={otsikkoId}>Tietoa ja tietosuoja</h2>
+      <h2 id={otsikkoId} ref={otsikko} tabIndex={-1}>
+        Tietoa ja tietosuoja
+      </h2>
       <p>TöpseliSähkö on ilmainen harrasteprojekti. Se ei liity mihinkään sähköyhtiöön.</p>
       <p>
         Hinnat tulevat palvelusta{' '}

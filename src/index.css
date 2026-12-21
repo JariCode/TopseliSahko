@@ -678,6 +678,11 @@ html:has(dialog[open]) {
   margin-top: 14px;
 }
 
+/* Otsikko saa kohdistuksen vain ohjelmallisesti ikkunan avautuessa, joten kehystä ei tarvita. */
+.tietoa h2:focus {
+  outline: none;
+}
+
 .tietoa .painike {
   min-height: 48px;
 }
