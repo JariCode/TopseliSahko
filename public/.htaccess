@@ -1,4 +1,5 @@
 Options -Indexes
+AddType application/manifest+json .webmanifest
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -21,10 +22,11 @@ Header set Referrer-Policy "strict-origin-when-cross-origin"
 Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 Header set Cross-Origin-Opener-Policy "same-origin"
 Header set Cross-Origin-Resource-Policy "same-origin"
+Header set X-Robots-Tag "noindex, nofollow"
 Header unset X-Powered-By
 
 # Etusivu tarkistetaan aina, jotta päivitykset näkyvät heti
-<FilesMatch "\.html$">
+<FilesMatch "(\.html|\.webmanifest|^sw\.js)$">
 Header set Cache-Control "no-cache"
 </FilesMatch>
 
