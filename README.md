@@ -1,6 +1,6 @@
 # TöpseliSähkö
 
-Yksinkertainen sovellus, joka näyttää yhdellä vilkaisulla, onko sähkö nyt halpaa vai kallista. Tehty erityisesti ikäihmiselle: iso teksti, selkeät värit ja iloinen töpseli.
+Yksinkertainen sovellus, joka näyttää yhdellä vilkaisulla, onko sähkö nyt halpaa vai kallista. Iso teksti, selkeät värit ja iloinen töpseli.
 
 - Hinta nyt sekä päivän halvin ja kallein aika
 - Tämän päivän ja huomisen hinnat tunneittain
