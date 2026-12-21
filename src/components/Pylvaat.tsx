@@ -16,8 +16,10 @@ type Props = {
 export function Pylvaat({ otsikko, tunnit, kuluva, siirto }: Props) {
   const otsikkoId = useId()
   const paivanKeskihinta = keskihinta(tunnit)
+  // Pylvään korkeus lasketaan hinnasta sähkö + siirto, väri pelkästä sähköstä.
+  const yhteensa = (t: Tunti): number => t.price + (siirto ?? 0)
   // Vähintään 1, ettei jaeta nollalla, jos kaikki hinnat ovat nollassa tai alle.
-  const korkein = Math.max(1, ...tunnit.map((t) => t.price))
+  const korkein = Math.max(1, ...tunnit.map(yhteensa))
   const kellonajat = pylvaidenKellonajat(tunnit.map((t) => t.start))
 
   // Käyttäjän painama tunti (start-aika). null = ei painettu, käytetään oletusta.
@@ -76,8 +78,8 @@ export function Pylvaat({ otsikko, tunnit, kuluva, siirto }: Props) {
         {tunnit.map((t, i) => {
           const taso = hintaTaso(t.price, paivanKeskihinta)
           const onNyt = i === kuluva
-          // Negatiivinen hinta näytetään matalana tynkänä, ettei pylväs mene rikki.
-          const korkeus = Math.max(3, (Math.max(t.price, 0) / korkein) * 100)
+          // Negatiivinen summa näytetään matalana tynkänä, ettei pylväs mene rikki.
+          const korkeus = Math.max(3, (Math.max(yhteensa(t), 0) / korkein) * 100)
           const luokat = ['pylvas', `taso-${taso}`, i < kuluva ? 'mennyt' : '', onNyt ? 'nyt' : '']
           return (
             <li key={t.start} className={luokat.filter(Boolean).join(' ')}>
