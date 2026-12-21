@@ -110,11 +110,11 @@ a {
 .sovellus {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 12px;
+  padding: 10px;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .ylapalkki {
@@ -125,54 +125,57 @@ a {
   gap: 2px 12px;
 }
 
+/* Puhelimessa nimi ja päiväys mahtuvat 390 px leveydellä samalle riville. */
 .nimi {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 24px;
+  gap: 6px;
+  font-size: 20px;
   font-weight: 800;
 }
 
 .logo {
-  width: 24px;
+  width: 20px;
 }
 
 .paivays {
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .paivays-pitka {
   display: none;
 }
 
-/* Puhelimessa sisältö on allekkain, paitsi Asetukset ja Tietoa samalla rivillä. */
+/* Puhelimessa sisältö on allekkain, paitsi Asetukset ja Tietoa samalla rivillä.
+   Toinen rivi (kaavio) saa kaiken jäljelle jäävän korkeuden, joten sivu täyttää näytön. */
 .sisalto {
   flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 8px;
 }
 
 .sisalto > *,
 .ohjaimet > * {
-  flex: 1 1 100%;
+  grid-column: 1 / -1;
 }
 
-/* display: contents: laatikko katoaa asettelusta, ja sen lapset asettuvat suoraan .sisalto-riveille. */
+/* display: contents: laatikko katoaa asettelusta, ja sen lapset asettuvat suoraan .sisalto-ruudukkoon. */
 .ohjaimet {
   display: contents;
 }
 
 .ohjaimet > .linkkipainike,
 .sisalto > .tietoa-paikka {
-  flex: 1 1 auto;
+  grid-column: auto;
+  align-self: start;
 }
 
 .oikea {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 /* Näkyy vain leveällä näytöllä, esim. laatikon otsikon "tänään". */
@@ -186,15 +189,15 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px;
+  padding: 8px 12px;
   background: var(--pohja);
   color: var(--reuna);
-  border: 4px solid var(--reuna);
-  border-radius: 20px;
+  border: 3px solid var(--reuna);
+  border-radius: 18px;
 }
 
 .paneeli-pistoke {
-  width: clamp(56px, 18vw, 140px);
+  width: clamp(44px, 13vw, 140px);
 }
 
 .paneeli-teksti {
@@ -205,7 +208,7 @@ a {
 }
 
 .paneeli-otsikko {
-  font-size: clamp(20px, 5.6vw, 36px);
+  font-size: clamp(18px, 5vw, 36px);
   font-weight: 800;
   line-height: 1.15;
 }
@@ -216,22 +219,22 @@ a {
   align-items: baseline;
   justify-content: center;
   gap: 0 8px;
-  margin-bottom: 0.06em;
-  font-size: clamp(44px, 14vw, 100px);
+  margin-bottom: 0.08em;
+  font-size: clamp(36px, 11vw, 100px);
   font-weight: 900;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 .hinta-yksikko {
-  font-size: clamp(18px, 5.6vw, 32px);
+  font-size: clamp(16px, 4.6vw, 32px);
   font-weight: 800;
   letter-spacing: 0;
 }
 
 .erittely,
 .vihje {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -244,14 +247,14 @@ a {
 .laatikot {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
 }
 
 .laatikko {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 10px;
+  padding: 5px 10px;
   background: var(--pohja);
   color: var(--reuna);
   border: 3px solid var(--pylvas);
@@ -284,7 +287,9 @@ a {
   padding: 10px;
 }
 
+/* Kaavio venyy täyttämään jäljelle jäävän korkeuden. */
 .kaavio {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -299,7 +304,7 @@ a {
 }
 
 .kaavio h2 {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
 }
 
@@ -333,10 +338,12 @@ a {
   line-height: 1.35;
 }
 
+/* Puhelimessa vähintään 110 px ja muuten niin korkea kuin näytölle mahtuu. */
 .pylvaat {
+  flex: 1 1 auto;
   display: flex;
   gap: 3px;
-  height: 170px;
+  min-height: 110px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -463,6 +470,7 @@ a {
 }
 
 .huomenna-puuttuu {
+  flex: 1 1 auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -503,7 +511,7 @@ a {
 
 .valinta button {
   flex: 1;
-  min-height: 52px;
+  min-height: 48px;
   padding: 0 20px;
   border: 0;
   border-radius: 10px;
@@ -841,6 +849,7 @@ a {
   .ohjaimet > *,
   .ohjaimet > .linkkipainike {
     flex: none;
+    align-self: center;
   }
 
   .valinta {
@@ -848,6 +857,7 @@ a {
   }
 
   .valinta button {
+    min-height: 52px;
     font-size: 22px;
   }
 
@@ -855,7 +865,8 @@ a {
     font-size: 22px;
   }
 
-  .tietoa-paikka {
+  /* Sama valitsin kuin puhelimen säännössä, jotta tämä voittaa sen. */
+  .sisalto > .tietoa-paikka {
     grid-area: lahde;
     align-self: center;
     text-align: left;
