@@ -976,3 +976,8 @@ html:has(dialog[open]) {
     scroll-behavior: auto !important;
   }
 }
+
+/* Kuluvalla tunnilla on jo reunus ja Nyt-lappu, joten valinnan taustaa ei tarvita. */
+.pylvas.nyt .pylvas-nappi[aria-pressed='true'] {
+  background: transparent;
+}
