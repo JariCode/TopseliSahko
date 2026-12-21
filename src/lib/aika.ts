@@ -62,6 +62,18 @@ export function tuntiNumero(aikaleima: string): number {
   return helsinginAika(new Date(aikaleima)).tunti
 }
 
+// Pylväiden alle näytettävät kellonajat 0, 3, 6 ... 21. Muille tunneille null.
+// Syksyn kellojen siirrossa sama tunti on kahdesti: luku näytetään vain ensimmäisellä.
+export function pylvaidenKellonajat(aikaleimat: string[]): (number | null)[] {
+  const naytetyt = new Set<number>()
+  return aikaleimat.map((aikaleima) => {
+    const tunti = tuntiNumero(aikaleima)
+    if (tunti % 3 !== 0 || naytetyt.has(tunti)) return null
+    naytetyt.add(tunti)
+    return tunti
+  })
+}
+
 // Tunnin päättymistunti. Keskiyö näytetään 24:nä, esim. "klo 22–24".
 export function loppuTunti(aikaleima: string): number {
   const tunti = helsinginAika(new Date(Date.parse(aikaleima) + TUNTI_MS)).tunti

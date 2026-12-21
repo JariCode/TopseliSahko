@@ -1,4 +1,4 @@
-import type { Jaksot, Paiva, Tunti } from '../types.ts'
+import type { Jakso, Jaksot, LaatikkoSisalto, Paiva, Tunti } from '../types.ts'
 import { TUNTI_MS, tuntiNumero } from './aika.ts'
 import { hintaTaso } from './taso.ts'
 
@@ -10,38 +10,42 @@ export function kuluvanTunninIndeksi(tunnit: Tunti[], nytMs: number): number {
   })
 }
 
-// Halvin ja kallein kahden peräkkäisen tunnin jakso. null, jos tunteja on alle 2.
-export function etsiJaksot(tunnit: Tunti[]): Jaksot | null {
-  if (tunnit.length < 2) return null
-  const pari = (i: number): number => tunnit[i].price + tunnit[i + 1].price
+// Halvin ja kallein `pituus` tunnin jakso. null, jos tunteja on liian vähän.
+export function etsiJaksot(tunnit: Tunti[], pituus: number): Jaksot | null {
+  if (pituus < 1 || tunnit.length < pituus) return null
+  const summa = (i: number): number =>
+    tunnit.slice(i, i + pituus).reduce((s, t) => s + t.price, 0)
 
   let halvin = 0
   let kallein = 0
-  for (let i = 1; i < tunnit.length - 1; i++) {
-    if (pari(i) < pari(halvin)) halvin = i
-    if (pari(i) > pari(kallein)) kallein = i
+  for (let i = 1; i + pituus <= tunnit.length; i++) {
+    if (summa(i) < summa(halvin)) halvin = i
+    if (summa(i) > summa(kallein)) kallein = i
   }
-  return {
-    halvin: { ensimmainen: tunnit[halvin], toinen: tunnit[halvin + 1] },
-    kallein: { ensimmainen: tunnit[kallein], toinen: tunnit[kallein + 1] },
-  }
+  const jakso = (i: number): Jakso => ({ ensimmainen: tunnit[i], viimeinen: tunnit[i + pituus - 1] })
+  return { halvin: jakso(halvin), kallein: jakso(kallein) }
 }
 
-// Laatikoiden sisältö: mistä päivästä jaksot lasketaan.
-// Tämän päivän näkymässä huomiseen siirrytään, kun tunteja on jäljellä alle 3.
-export function laatikoidenJaksot(
+// Laatikoiden sisältö valitulle päivälle.
+// Tänään: vähintään 3 tuntia jäljellä -> 2 tunnin jaksot, 2 jäljellä -> yksittäiset tunnit,
+// vain kuluva tunti jäljellä -> ilmoitus päivän viimeisestä tunnista.
+export function laatikoidenSisalto(
   valinta: Paiva,
   tanaan: Tunti[],
   kuluva: number,
   huomenna: Tunti[] | undefined, // `| undefined`: huomisen hintoja ei ehkä vielä ole
-): { paiva: Paiva; jaksot: Jaksot } | null {
-  if (valinta === 'today') {
-    const jaljella = tanaan.slice(Math.max(kuluva, 0))
-    const jaksot = jaljella.length >= 3 ? etsiJaksot(jaljella) : null
-    if (jaksot) return { paiva: 'today', jaksot }
+): LaatikkoSisalto | null {
+  if (valinta === 'tomorrow') {
+    const jaksot = huomenna ? etsiJaksot(huomenna, 2) : null
+    return jaksot ? { tyyppi: 'jaksot', huomenna: true, jaksot } : null
   }
-  const jaksot = huomenna ? etsiJaksot(huomenna) : null
-  return jaksot ? { paiva: 'tomorrow', jaksot } : null
+
+  const jaljella = tanaan.slice(Math.max(kuluva, 0)) // kuluva tunti mukana
+  if (jaljella.length <= 1) {
+    return { tyyppi: 'viimeinen', huomisenHinnat: huomenna !== undefined }
+  }
+  const jaksot = etsiJaksot(jaljella, jaljella.length >= 3 ? 2 : 1)
+  return jaksot ? { tyyppi: 'jaksot', huomenna: false, jaksot } : null
 }
 
 // Vihjerivi isoon paneeliin. null = ei vihjettä.

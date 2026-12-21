@@ -298,21 +298,58 @@ a {
   vertical-align: -1px;
 }
 
+/* Valitun pylvään hinta. Kiinteä korkeus, jottei sivu hypi. */
+.valittu-hinta {
+  min-height: 2.7em; /* kaksi riviä kapealla näytöllä */
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .pylvaat {
   display: flex;
   gap: 3px;
-  height: 230px;
+  height: 250px;
   margin: 0;
-  /* Tila Nyt-merkille korkeimman pylvään yläpuolella. */
-  padding: 40px 0 0;
+  padding: 0;
   list-style: none;
   border-bottom: 4px solid var(--teksti);
 }
 
 .pylvas {
-  position: relative;
   flex: 1;
   min-width: 0;
+}
+
+/* Koko sarakkeen korkuinen painike. */
+.pylvas-nappi {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+}
+
+/* Valittu pylväs: tumma sarakkeen tausta ja kapeampi palkki (Nyt-merkki on reunus ja lappu). */
+.pylvas-nappi[aria-pressed='true'] {
+  background: #ddd5c3;
+}
+
+.pylvas-nappi[aria-pressed='true'] .pylvas-ala {
+  left: 3px;
+  right: 3px;
+}
+
+/* Palkin alue. Yläpuolelle jää tilaa Nyt-merkille. */
+.pylvas-ala {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }
 
 .pylvas-palkki {
@@ -347,6 +384,28 @@ a {
   white-space: nowrap;
 }
 
+/* Kellonajat samoissa sarakkeissa kuin pylväät; luku keskitetään sarakkeen kohdalle. */
+.kellonajat {
+  display: flex;
+  gap: 3px;
+  height: 1.4em;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.kellonajat > span {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.kellonajat > span > span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
 .akseli {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -368,6 +427,16 @@ a {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.viimeinen-tunti {
+  padding: 18px 16px;
+  background: var(--kortti);
+  border: 3px solid var(--kortin-reuna);
+  border-radius: 16px;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
 }
 
 .huomenna-puuttuu {
@@ -441,13 +510,8 @@ a {
   text-underline-offset: 4px;
 }
 
-.lahde {
+.tietoa-paikka {
   text-align: center;
-}
-
-.lahde a {
-  display: inline-block;
-  padding: 12px 4px;
 }
 
 .painike {
@@ -474,9 +538,9 @@ a {
   background: var(--kortti);
 }
 
-/* ---------- Asetusikkuna ---------- */
+/* ---------- Ikkunat (Asetukset, Tietoa ja tietosuoja) ---------- */
 
-.asetukset {
+.dialogi {
   width: min(560px, calc(100vw - 32px));
   max-width: none;
   padding: 24px;
@@ -486,11 +550,11 @@ a {
   color: var(--teksti);
 }
 
-.asetukset::backdrop {
+.dialogi::backdrop {
   background: rgb(38 38 34 / 0.55);
 }
 
-.asetukset h2 {
+.dialogi h2 {
   margin-bottom: 16px;
   font-size: 32px;
   font-weight: 800;
@@ -552,6 +616,20 @@ a {
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   margin-top: 24px;
+}
+
+.tietoa {
+  max-height: calc(100dvh - 32px);
+}
+
+.tietoa p {
+  margin-top: 14px;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.tietoa .dialogi-painikkeet {
+  grid-template-columns: 1fr;
 }
 
 /* ---------- Leveä näyttö ---------- */
@@ -639,8 +717,14 @@ a {
     font-size: 20px;
   }
 
-  .akseli {
+  .akseli,
+  .kellonajat,
+  .valittu-hinta {
     font-size: 20px;
+  }
+
+  .valittu-hinta {
+    min-height: 1.35em; /* leveällä näytöllä teksti mahtuu yhdelle riville */
   }
 
   .ohjaimet {
@@ -653,7 +737,7 @@ a {
     width: 380px;
   }
 
-  .lahde {
+  .tietoa-paikka {
     grid-area: lahde;
     align-self: center;
     text-align: left;

@@ -17,16 +17,23 @@ export type PaivanHinnat = {
   tunnit: Tunti[]
 }
 
-// Kahden peräkkäisen tunnin jakso, esim. klo 22–24.
+// Peräkkäisten tuntien jakso, esim. klo 22–24. Yhden tunnin jaksossa
+// ensimmainen ja viimeinen ovat sama tunti, esim. klo 23–24.
 export type Jakso = {
   ensimmainen: Tunti
-  toinen: Tunti
+  viimeinen: Tunti
 }
 
 export type Jaksot = {
   halvin: Jakso
   kallein: Jakso
 }
+
+// Mitä halvin/kallein-laatikoiden paikalla näytetään.
+// `tyyppi`-kenttä kertoo vaihtoehdon, ja TypeScript tietää sen perusteella muut kentät.
+export type LaatikkoSisalto =
+  | { tyyppi: 'jaksot'; huomenna: boolean; jaksot: Jaksot }
+  | { tyyppi: 'viimeinen'; huomisenHinnat: boolean }
 
 // Kellonaika osina Suomen ajassa.
 export type HelsinginAika = {

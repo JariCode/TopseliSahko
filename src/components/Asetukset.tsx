@@ -44,7 +44,7 @@ export function Asetukset({ siirto, onTallenna, onSulje }: Props) {
   return (
     <dialog
       ref={dialogi}
-      className="asetukset"
+      className="dialogi"
       aria-labelledby={otsikkoId}
       onCancel={(e) => {
         e.preventDefault() // Esc toimii kuten Peruuta/Ohita
