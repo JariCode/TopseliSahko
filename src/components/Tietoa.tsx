@@ -26,6 +26,7 @@ export function Tietoa({ onSulje }: Props) {
       }}
     >
       <h2 id={otsikkoId}>Tietoa ja tietosuoja</h2>
+      <p>TöpseliSähkö on ilmainen harrasteprojekti. Se ei liity mihinkään sähköyhtiöön.</p>
       <p>
         Hinnat tulevat palvelusta{' '}
         <a href="https://xn--shknhintanyt-gcb8w.org" target="_blank" rel="noopener noreferrer">
