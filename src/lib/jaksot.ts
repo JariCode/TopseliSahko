@@ -51,9 +51,9 @@ export function laatikoidenSisalto(
 // Vihjerivi isoon paneeliin. null = ei vihjettä.
 export function vihjeTeksti(tunnit: Tunti[], kuluva: number, paivanKeskihinta: number): string | null {
   if (kuluva < 0) return null
-  if (hintaTaso(tunnit[kuluva].price, paivanKeskihinta) === 'halpaa') return 'Hyvä hetki pyykille'
+  if (hintaTaso(tunnit[kuluva].price, paivanKeskihinta) === 'halpaa') return 'Hyvä hetki käyttää sähköä'
   const seuraava = tunnit
     .slice(kuluva + 1)
     .find((t) => hintaTaso(t.price, paivanKeskihinta) === 'halpaa')
-  return seuraava ? `Halpaa klo ${tuntiNumero(seuraava.start)} alkaen` : null
+  return seuraava ? `Halvempaa klo ${tuntiNumero(seuraava.start)} alkaen` : null
 }
