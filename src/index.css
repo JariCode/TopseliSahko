@@ -110,11 +110,11 @@ a {
 .sovellus {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 10px;
+  padding: 8px 10px;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .ylapalkki {
@@ -151,9 +151,10 @@ a {
 .sisalto {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* auto auto: alarivin painikkeet saavat tekstinsä levyisen sarakkeen, joten pidempi ei rivity. */
+  grid-template-columns: auto auto;
   grid-template-rows: auto 1fr auto auto;
-  gap: 8px;
+  gap: 6px 8px;
 }
 
 .sisalto > *,
@@ -175,7 +176,7 @@ a {
 .oikea {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 /* Näkyy vain leveällä näytöllä, esim. laatikon otsikon "tänään". */
@@ -338,12 +339,12 @@ a {
   line-height: 1.35;
 }
 
-/* Puhelimessa vähintään 110 px ja muuten niin korkea kuin näytölle mahtuu. */
+/* Puhelimessa vähintään 70 px ja muuten niin korkea kuin näytölle mahtuu. */
 .pylvaat {
   flex: 1 1 auto;
   display: flex;
   gap: 3px;
-  min-height: 110px;
+  min-height: 70px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -474,7 +475,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 200px;
+  min-height: 120px;
   font-size: 26px;
   font-weight: 700;
   text-align: center;
@@ -493,13 +494,6 @@ a {
 }
 
 /* ---------- Painikkeet ---------- */
-
-.ohjaimet {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
 
 .valinta {
   display: flex;
@@ -533,10 +527,11 @@ a {
 
 .linkkipainike {
   min-height: 48px;
-  padding: 0 12px;
+  padding: 0 8px;
   border: 0;
   background: none;
   font-size: 18px;
+  white-space: nowrap;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -579,6 +574,16 @@ a {
   border-radius: 24px;
   background: var(--tausta);
   color: var(--teksti);
+}
+
+/* Tausta ei vieri, kun Asetukset tai Tietoa-ikkuna on auki. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Ikkunan oma vieritys ei siirry taustasivulle, kun se loppuu. */
+.dialogi {
+  overscroll-behavior: contain;
 }
 
 .dialogi::backdrop {
@@ -649,18 +654,27 @@ a {
   margin-top: 24px;
 }
 
+/* Puhelimessa Tietoa-ikkuna tiivistetään, jotta se mahtuu yhdelle näytölle. Teksti pysyy 20 px:nä. */
 .tietoa {
-  max-height: calc(100dvh - 32px);
+  width: calc(100vw - 20px);
+  max-height: calc(100dvh - 20px);
+  padding: 16px 18px;
+}
+
+.tietoa h2 {
+  margin-bottom: 4px;
+  font-size: 24px;
 }
 
 .tietoa p {
-  margin-top: 14px;
+  margin-top: 10px;
   font-size: 20px;
-  line-height: 1.45;
+  line-height: 1.35;
 }
 
 .tietoa .dialogi-painikkeet {
   grid-template-columns: 1fr;
+  margin-top: 16px;
 }
 
 /* ---------- Leveä näyttö ---------- */
@@ -792,6 +806,10 @@ a {
     gap: 8px;
   }
 
+  .huomenna-puuttuu {
+    min-height: 200px;
+  }
+
   .kaavio h2 {
     font-size: 24px;
   }
@@ -862,7 +880,28 @@ a {
   }
 
   .linkkipainike {
+    padding: 0 12px;
     font-size: 22px;
+  }
+
+  .tietoa {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 24px;
+  }
+
+  .tietoa h2 {
+    margin-bottom: 16px;
+    font-size: 32px;
+  }
+
+  .tietoa p {
+    margin-top: 14px;
+    line-height: 1.45;
+  }
+
+  .tietoa .dialogi-painikkeet {
+    margin-top: 24px;
   }
 
   /* Sama valitsin kuin puhelimen säännössä, jotta tämä voittaa sen. */
