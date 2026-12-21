@@ -1,3 +1,15 @@
+/* ---------- Perusta ---------- */
+
+:root {
+  --tausta: #fbf7ef;
+  --teksti: #262622;
+  --kortti: #ffffff;
+  --kortin-reuna: #e3ddd0;
+  --vihrea-painike: #3b6d11;
+  --kohdistus: #1d5fd1;
+  color-scheme: light;
+}
+
 *,
 *::before,
 *::after {
@@ -7,4 +19,679 @@
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.35;
+  background: var(--tausta);
+  color: var(--teksti);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* Näkyvä näppäimistökohdistus kaikkialla. */
+:focus-visible {
+  outline: 4px solid var(--kohdistus);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Tasojen värit ---------- */
+
+.taso-halpaa {
+  --pohja: #e8f3db;
+  --reuna: #24420c;
+  --pylvas: #639922;
+  --hahmo: #9bc860;
+}
+
+.taso-tavallista {
+  --pohja: #fcf0da;
+  --reuna: #543205;
+  --pylvas: #ef9f27;
+  --hahmo: #fac775;
+}
+
+.taso-kallista {
+  --pohja: #fce8e6;
+  --reuna: #5c1414;
+  --pylvas: #b53434;
+  --hahmo: #f29692;
+}
+
+/* ---------- Töpselihahmo ---------- */
+
+.pistoke {
+  display: block;
+  height: auto;
+  flex: none;
+}
+
+.pistoke-runko {
+  fill: var(--hahmo);
+  stroke: var(--reuna);
+}
+
+.pistoke-viiva {
+  stroke: var(--reuna);
+}
+
+.pistoke-silma {
+  fill: var(--reuna);
+}
+
+/* ---------- Sivun runko ---------- */
+
+.sovellus {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ylapalkki {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.nimi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.logo {
+  width: 30px;
+}
+
+.paivays {
+  font-size: 22px;
+}
+
+.paivays-pitka {
+  display: none;
+}
+
+.sisalto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.oikea {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Iso paneeli ---------- */
+
+.paneeli {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 16px;
+  background: var(--pohja);
+  color: var(--reuna);
+  border: 4px solid var(--reuna);
+  border-radius: 20px;
+}
+
+.paneeli-pistoke {
+  width: clamp(72px, 24vw, 140px);
+}
+
+.paneeli-teksti {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.paneeli-otsikko {
+  font-size: clamp(24px, 7vw, 36px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.hinta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 10px;
+  font-size: clamp(56px, 17vw, 100px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.hinta-yksikko {
+  font-size: clamp(22px, 6vw, 32px);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.erittely,
+.vihje {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.vihje {
+  margin-top: 4px;
+}
+
+/* ---------- Jaksolaatikot ---------- */
+
+.laatikot {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.laatikko {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--pohja);
+  color: var(--reuna);
+  border: 3px solid var(--pylvas);
+  border-radius: 16px;
+}
+
+.laatikko-pistoke {
+  width: 34px;
+}
+
+.laatikko-otsikko {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.laatikko-aika {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* ---------- Pylväskaavio ---------- */
+
+.kaavio,
+.huomenna-puuttuu,
+.tilaviesti {
+  background: var(--kortti);
+  border: 3px solid var(--kortin-reuna);
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+
+.kaavio {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kaavio-otsikkorivi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.kaavio h2 {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.selite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 20px;
+}
+
+.selite li::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  border-radius: 4px;
+  background: var(--pylvas);
+  vertical-align: -1px;
+}
+
+.pylvaat {
+  display: flex;
+  gap: 3px;
+  height: 230px;
+  margin: 0;
+  /* Tila Nyt-merkille korkeimman pylvään yläpuolella. */
+  padding: 40px 0 0;
+  list-style: none;
+  border-bottom: 4px solid var(--teksti);
+}
+
+.pylvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.pylvas-palkki {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--pylvas);
+  border-radius: 6px 6px 0 0;
+}
+
+.pylvas.mennyt .pylvas-palkki {
+  opacity: 0.35;
+}
+
+.pylvas.nyt .pylvas-palkki {
+  border: 3px solid var(--teksti);
+  border-bottom: 0;
+}
+
+.nyt-merkki {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--teksti);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.akseli {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-size: 18px;
+}
+
+.akseli span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.akseli-kuvake {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.huomenna-puuttuu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tilaviesti {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 260px;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Painikkeet ---------- */
+
+.ohjaimet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.valinta {
+  display: flex;
+  width: 100%;
+  border: 3px solid var(--teksti);
+  border-radius: 14px;
+  background: var(--kortti);
+}
+
+.valinta button {
+  flex: 1;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.valinta button[aria-pressed='true'] {
+  background: var(--teksti);
+  color: #fff;
+}
+
+.valinta button:focus-visible {
+  outline-offset: -7px;
+  outline-color: var(--kohdistus);
+  box-shadow: inset 0 0 0 7px #fff;
+}
+
+.linkkipainike {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lahde {
+  text-align: center;
+}
+
+.lahde a {
+  display: inline-block;
+  padding: 12px 4px;
+}
+
+.painike {
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 800;
+  transition: filter 0.15s;
+}
+
+.painike:hover {
+  filter: brightness(0.92);
+}
+
+.ensisijainen {
+  border: 3px solid var(--vihrea-painike);
+  background: var(--vihrea-painike);
+  color: #fff;
+}
+
+.toissijainen {
+  border: 3px solid var(--teksti);
+  background: var(--kortti);
+}
+
+/* ---------- Asetusikkuna ---------- */
+
+.asetukset {
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  padding: 24px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--tausta);
+  color: var(--teksti);
+}
+
+.asetukset::backdrop {
+  background: rgb(38 38 34 / 0.55);
+}
+
+.asetukset h2 {
+  margin-bottom: 16px;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.kentta-nimi {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.kentta-rivi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.kentta-rivi input {
+  width: 6em;
+  min-height: 60px;
+  padding: 4px 14px;
+  border: 4px solid var(--vihrea-painike);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--teksti);
+  font: inherit;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.kentta-rivi input[aria-invalid='true'] {
+  border-color: #b53434;
+}
+
+.yksikko {
+  font-size: 22px;
+}
+
+.kentta-virhe {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-left: 6px solid #b53434;
+  background: #fce8e6;
+  color: #5c1414;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ohje {
+  margin-top: 12px;
+  font-size: 20px;
+  color: #4a4a44;
+}
+
+.dialogi-painikkeet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* ---------- Leveä näyttö ---------- */
+
+@media (min-width: 900px) {
+  body {
+    font-size: 20px;
+  }
+
+  .sovellus {
+    padding: 16px 24px;
+  }
+
+  .paivays-pitka {
+    display: inline;
+  }
+
+  .paivays-lyhyt {
+    display: none;
+  }
+
+  .nimi {
+    font-size: 28px;
+  }
+
+  .paivays {
+    font-size: 22px;
+  }
+
+  /* Iso paneeli vasemmalla, muut oikealla. */
+  .sisalto {
+    display: grid;
+    grid-template-columns: minmax(340px, 5fr) 8fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      'paneeli oikea'
+      'lahde ohjaimet';
+    gap: 16px 24px;
+  }
+
+  .paneeli {
+    grid-area: paneeli;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+  }
+
+  .paneeli-pistoke {
+    width: 150px;
+  }
+
+  .paneeli-otsikko {
+    font-size: 36px;
+  }
+
+  .hinta {
+    font-size: 104px;
+  }
+
+  .hinta-yksikko {
+    font-size: 32px;
+  }
+
+  .erittely,
+  .vihje {
+    font-size: 22px;
+  }
+
+  .oikea {
+    grid-area: oikea;
+    min-height: 0;
+  }
+
+  .tilaviesti {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .laatikot {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .laatikko-otsikko {
+    font-size: 20px;
+  }
+
+  .akseli {
+    font-size: 20px;
+  }
+
+  .ohjaimet {
+    grid-area: ohjaimet;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .valinta {
+    width: 380px;
+  }
+
+  .lahde {
+    grid-area: lahde;
+    align-self: center;
+    text-align: left;
+  }
+}
+
+/* Riittävän korkealla näytöllä kaikki mahtuu yhdelle ruudulle ja kaavio venyy. */
+@media (min-width: 900px) and (min-height: 640px) {
+  .sovellus {
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .sisalto {
+    min-height: 0;
+  }
+
+  .kaavio,
+  .huomenna-puuttuu {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .pylvaat {
+    flex: 1;
+    height: auto;
+    min-height: 120px;
+  }
+}
+
+/* ---------- Vähennetty liike ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
 }

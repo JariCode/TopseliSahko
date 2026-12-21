@@ -1,9 +1,45 @@
 // Yksi tunti hintatiedoissa.
 // `type` antaa nimen olion muodolle: start on merkkijono, price numero.
 export type Tunti = {
-  start: string // aikaleima, esim. "2026-12-21T00:00:00+02:00"
-  price: number // snt/kWh, sisältää alv:n
+  start: string // aikaleima UTC-ajassa, esim. "2026-12-21T13:00:00Z"
+  price: number // snt/kWh, sisältää alv:n, voi olla negatiivinen
 }
 
 // Union-tyyppi: Paiva voi olla vain jompikumpi näistä kahdesta merkkijonosta.
 export type Paiva = 'today' | 'tomorrow'
+
+// Hintataso. Samat sanat näytetään myös ruudulla.
+export type Taso = 'halpaa' | 'tavallista' | 'kallista'
+
+// Yhden päivän hinnat ja päivämäärä muodossa "2026-12-21".
+export type PaivanHinnat = {
+  pvm: string
+  tunnit: Tunti[]
+}
+
+// Kahden peräkkäisen tunnin jakso, esim. klo 22–24.
+export type Jakso = {
+  ensimmainen: Tunti
+  toinen: Tunti
+}
+
+export type Jaksot = {
+  halvin: Jakso
+  kallein: Jakso
+}
+
+// Kellonaika osina Suomen ajassa.
+export type HelsinginAika = {
+  vuosi: number
+  kuukausi: number // 1–12
+  paiva: number // 1–31
+  tunti: number // 0–23
+  minuutti: number
+  viikonpaiva: number // 0 = sunnuntai, 1 = maanantai ...
+}
+
+// Siirtomaksu senttiä/kWh. null = käyttäjä ei halua siirtomaksua mukaan.
+export type Siirto = number | null
+
+// Tämän päivän hintojen hakutila.
+export type HakuTila = 'haetaan' | 'valmis' | 'virhe'
