@@ -9,7 +9,7 @@ export type Tunti = {
 export type Paiva = 'today' | 'tomorrow'
 
 // Hintataso. Samat sanat näytetään myös ruudulla.
-export type Taso = 'halpaa' | 'tavallista' | 'kallista'
+export type Taso = 'halpaa' | 'kohtuullista' | 'kallista'
 
 // Yhden päivän hinnat ja päivämäärä muodossa "2026-12-21".
 export type PaivanHinnat = {

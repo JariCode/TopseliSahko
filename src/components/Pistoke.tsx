@@ -4,7 +4,7 @@ import type { Taso } from '../types.ts'
 // TypeScript huomauttaa, jos jokin taso puuttuu.
 const SUU: Record<Taso, string> = {
   halpaa: 'M44 72Q60 87 76 72',
-  tavallista: 'M44 75H76',
+  kohtuullista: 'M44 75H76',
   kallista: 'M44 78Q60 63 76 78',
 }
 

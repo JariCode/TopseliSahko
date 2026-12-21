@@ -1,7 +1,7 @@
 import type { Taso, Tunti } from '../types.ts'
 
 // `readonly Taso[]` = taulukko, jota ei voi muuttaa ja jossa on vain Taso-arvoja.
-export const TASOT: readonly Taso[] = ['halpaa', 'tavallista', 'kallista']
+export const TASOT: readonly Taso[] = ['halpaa', 'kohtuullista', 'kallista']
 
 export function keskihinta(tunnit: Tunti[]): number {
   if (tunnit.length === 0) return 0
@@ -14,5 +14,5 @@ export function hintaTaso(hinta: number, paivanKeskihinta: number): Taso {
   if (hinta > 20) return 'kallista'
   if (hinta <= paivanKeskihinta * 0.9) return 'halpaa'
   if (hinta >= paivanKeskihinta * 1.1) return 'kallista'
-  return 'tavallista'
+  return 'kohtuullista'
 }

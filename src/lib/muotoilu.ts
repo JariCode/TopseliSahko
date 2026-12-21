@@ -17,7 +17,7 @@ export function jaksoTeksti(jakso: Jakso): string {
   return `klo ${tuntiNumero(jakso.ensimmainen.start)}–${loppuTunti(jakso.viimeinen.start)}`
 }
 
-// "klo 15–16: 12,2 senttiä, tavallista"
+// "klo 15–16: 12,2 senttiä, kohtuullista"
 // Hinta sisältää siirron, mutta taso lasketaan pelkästä sähkön hinnasta.
 export function tunninHintaTeksti(tunti: Tunti, siirto: Siirto, paivanKeskihinta: number): string {
   const taso = hintaTaso(tunti.price, paivanKeskihinta)
