@@ -39,6 +39,21 @@ export function JaksoLaatikot({ sisalto }: Props) {
     )
   }
 
+  // Kaikki tunnit ovat halpoja: yksi vihreä laatikko, jotta mitään ei väitetä kalleimmaksi.
+  if (sisalto.tyyppi === 'halpaa') {
+    return (
+      <section className="laatikko laatikko-yksin taso-halpaa">
+        <Pistoke taso="halpaa" className="laatikko-pistoke" />
+        <div>
+          <h2 className="laatikko-otsikko">{sisalto.huomenna ? 'Huomenna' : 'Tänään'}</h2>
+          <p className="laatikko-aika">
+            {sisalto.huomenna ? 'Halpaa koko päivän' : 'Halpaa koko loppupäivän'}
+          </p>
+        </div>
+      </section>
+    )
+  }
+
   // Tänään: "Halvinta vielä tänään", koska mukana ovat vain jäljellä olevat tunnit. Huomenna: "Halvinta huomenna".
   const viela = sisalto.huomenna ? '' : ' vielä'
   const lisa = sisalto.huomenna ? 'huomenna' : 'tänään'

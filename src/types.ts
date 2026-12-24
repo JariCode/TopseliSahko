@@ -33,6 +33,7 @@ export type Jaksot = {
 // `tyyppi`-kenttä kertoo vaihtoehdon, ja TypeScript tietää sen perusteella muut kentät.
 export type LaatikkoSisalto =
   | { tyyppi: 'jaksot'; huomenna: boolean; jaksot: Jaksot }
+  | { tyyppi: 'halpaa'; huomenna: boolean } // kaikki näytettävät tunnit ovat halpoja
   | { tyyppi: 'viimeinen'; huomisenHinnat: boolean }
 
 // Kellonaika osina Suomen ajassa.

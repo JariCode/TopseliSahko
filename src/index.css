@@ -257,6 +257,10 @@ a {
   border-radius: 16px;
 }
 
+.laatikko-yksin {
+  justify-content: center;
+}
+
 .laatikko-pistoke {
   width: 22px;
 }
