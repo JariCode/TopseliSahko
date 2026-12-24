@@ -179,11 +179,6 @@ a {
   gap: 6px;
 }
 
-/* Näkyy vain leveällä näytöllä, esim. laatikon otsikon "tänään". */
-.vain-levea {
-  display: none;
-}
-
 /* ---------- Iso paneeli ---------- */
 
 .paneeli {
@@ -705,10 +700,6 @@ html:has(dialog[open]) {
 
   .paivays-lyhyt {
     display: none;
-  }
-
-  .vain-levea {
-    display: inline;
   }
 
   .nimi {

@@ -4,8 +4,8 @@ import { Pistoke } from './Pistoke.tsx'
 
 type LaatikkoProps = {
   taso: Taso
-  otsikko: string // näkyy aina, esim. "Halvinta vielä"
-  lisa: string // näkyy vain leveällä näytöllä, esim. "tänään"
+  otsikko: string // esim. "Halvinta vielä"
+  lisa: string // esim. "tänään"
   jakso: Jakso
 }
 
@@ -15,8 +15,7 @@ function Laatikko({ taso, otsikko, lisa, jakso }: LaatikkoProps) {
       <Pistoke taso={taso} className="laatikko-pistoke" />
       <div>
         <h2 className="laatikko-otsikko">
-          {otsikko}
-          <span className="vain-levea"> {lisa}</span>
+          {otsikko} {lisa}
         </h2>
         <p className="laatikko-aika">{jaksoTeksti(jakso)}</p>
       </div>
@@ -40,7 +39,7 @@ export function JaksoLaatikot({ sisalto }: Props) {
     )
   }
 
-  // Puhelimessa "Halvinta vielä" / "Halvinta", tietokoneella "Halvinta vielä tänään" / "Halvinta huomenna".
+  // Tänään: "Halvinta vielä tänään", koska mukana ovat vain jäljellä olevat tunnit. Huomenna: "Halvinta huomenna".
   const viela = sisalto.huomenna ? '' : ' vielä'
   const lisa = sisalto.huomenna ? 'huomenna' : 'tänään'
   return (
