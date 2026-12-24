@@ -22,6 +22,7 @@ export type PaivanHinnat = {
 export type Jakso = {
   ensimmainen: Tunti
   viimeinen: Tunti
+  taso: Taso // sama kuin jakson pylväiden väri
 }
 
 export type Jaksot = {

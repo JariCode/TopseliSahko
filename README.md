@@ -17,7 +17,7 @@ TöpseliSähkö näyttää yhdellä vilkaisulla, onko pörssisähkö nyt halpaa,
 Hintaa verrataan saman päivän keskihintaan:
 
 - **halpaa:** vähintään 10 % alle päivän keskihinnan tai alle 5 senttiä
-- **kallista:** vähintään 10 % yli päivän keskihinnan tai yli 20 senttiä
+- **kallista:** vähintään 10 % yli päivän keskihinnan ja vähintään 8 senttiä, tai yli 20 senttiä
 - **kohtuullista:** muut tunnit
 
 Taso lasketaan pelkästä sähkön hinnasta. Siirtomaksu lisätään näytettävään hintaan, mutta se ei vaikuta tasoon.

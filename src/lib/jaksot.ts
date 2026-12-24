@@ -1,6 +1,6 @@
 import type { Jakso, Jaksot, LaatikkoSisalto, Paiva, Tunti } from '../types.ts'
 import { TUNTI_MS, tuntiNumero } from './aika.ts'
-import { hintaTaso, keskihinta } from './taso.ts'
+import { TASOT, hintaTaso, keskihinta } from './taso.ts'
 
 // Palauttaa kuluvan tunnin indeksin tai -1, jos sitä ei löydy.
 export function kuluvanTunninIndeksi(tunnit: Tunti[], nytMs: number): number {
@@ -60,11 +60,19 @@ export function etsiJaksot(
     return etsiJaksot(tunnit, 1, paivanKeskihinta)
   }
 
-  const jakso = (v: { alku: number; loppu: number }): Jakso => ({
-    ensimmainen: tunnit[v.alku],
-    viimeinen: tunnit[v.loppu],
-  })
-  return { halvin: jakso(h), kallein: jakso(k) }
+  // Laatikko on samaa väriä kuin jakson pylväät. Jos pylväät ovat erivärisiä,
+  // halvin jakso saa niistä halvimman tason ja kallein kalleimman.
+  const jakso = (v: { alku: number; loppu: number }, valitse: (...n: number[]) => number): Jakso => {
+    const tasot = tunnit
+      .slice(v.alku, v.loppu + 1)
+      .map((t) => TASOT.indexOf(hintaTaso(t.price, paivanKeskihinta)))
+    return {
+      ensimmainen: tunnit[v.alku],
+      viimeinen: tunnit[v.loppu],
+      taso: TASOT[valitse(...tasot)],
+    }
+  }
+  return { halvin: jakso(h, Math.min), kallein: jakso(k, Math.max) }
 }
 
 // Ovatko kaikki annetut tunnit halpoja? Taso lasketaan koko päivän keskihinnasta kuten pylväissä.

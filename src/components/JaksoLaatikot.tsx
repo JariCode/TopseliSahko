@@ -60,13 +60,13 @@ export function JaksoLaatikot({ sisalto }: Props) {
   return (
     <div className="laatikot">
       <Laatikko
-        taso="halpaa"
+        taso={sisalto.jaksot.halvin.taso}
         otsikko={`Halvinta${viela}`}
         lisa={lisa}
         jakso={sisalto.jaksot.halvin}
       />
       <Laatikko
-        taso="kallista"
+        taso={sisalto.jaksot.kallein.taso}
         otsikko={`Kalleinta${viela}`}
         lisa={lisa}
         jakso={sisalto.jaksot.kallein}
