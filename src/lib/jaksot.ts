@@ -1,6 +1,6 @@
-import type { Jakso, Jaksot, LaatikkoSisalto, Paiva, Tunti } from '../types.ts'
+import type { Jakso, Jaksot, LaatikkoSisalto, Paiva, Taso, Tunti } from '../types.ts'
 import { TUNTI_MS, tuntiNumero } from './aika.ts'
-import { TASOT, hintaTaso, keskihinta } from './taso.ts'
+import { hintaTaso, keskihinta } from './taso.ts'
 
 // Palauttaa kuluvan tunnin indeksin tai -1, jos sitä ei löydy.
 export function kuluvanTunninIndeksi(tunnit: Tunti[], nytMs: number): number {
@@ -10,13 +10,8 @@ export function kuluvanTunninIndeksi(tunnit: Tunti[], nytMs: number): number {
   })
 }
 
-// Viereinen tunti kuuluu samaan jaksoon, jos sen hinta poikkeaa jakson hinnasta
-// enintään 15 % halvimman ja kalleimman ajan erosta, kuitenkin enintään 1 sentin.
-const SALLITTU_OSUUS = 0.15
-const SALLITTU_SENTIT = 1
-
-// Halvin ja kallein aika. Lähtökohtana on `pituus` tunnin jakso, joka pitenee,
-// jos viereiset tunnit ovat lähes samanhintaisia ja kaaviossa samanvärisiä.
+// Laatikon jakso on sama kuin kaavion yhtenäinen samanvärinen alue, jossa on päivän halvin
+// (tai kallein) tunti. Esim. vihreät pylväät klo 2–24 -> "Halvinta klo 2–24".
 // null, jos tunteja on liian vähän.
 export function etsiJaksot(
   tunnit: Tunti[],
@@ -24,6 +19,34 @@ export function etsiJaksot(
   paivanKeskihinta: number,
 ): Jaksot | null {
   if (pituus < 1 || tunnit.length < pituus) return null
+  const tasot = tunnit.map((t) => hintaTaso(t.price, paivanKeskihinta))
+  const hinnat = tunnit.map((t) => t.price)
+  const halvin = hinnat.indexOf(Math.min(...hinnat))
+  const kallein = hinnat.indexOf(Math.max(...hinnat))
+
+  // Kaikki pylväät ovat samanvärisiä, joten väri ei erota aikoja: verrataan hintoja.
+  if (tasot[halvin] === tasot[kallein]) {
+    return etsiJaksotHinnasta(tunnit, pituus, tasot[halvin])
+  }
+
+  const samanvarinenAlue = (i: number): Jakso => {
+    let alku = i
+    let loppu = i
+    while (alku > 0 && tasot[alku - 1] === tasot[i]) alku--
+    while (loppu < tunnit.length - 1 && tasot[loppu + 1] === tasot[i]) loppu++
+    return { ensimmainen: tunnit[alku], viimeinen: tunnit[loppu], taso: tasot[i] }
+  }
+  return { halvin: samanvarinenAlue(halvin), kallein: samanvarinenAlue(kallein) }
+}
+
+// Viereinen tunti kuuluu samaan jaksoon, jos sen hinta poikkeaa jakson hinnasta
+// enintään 15 % halvimman ja kalleimman ajan erosta, kuitenkin enintään 1 sentin.
+const SALLITTU_OSUUS = 0.15
+const SALLITTU_SENTIT = 1
+
+// Samanvärinen päivä: lähtökohtana on halvin ja kallein `pituus` tunnin jakso,
+// joka pitenee, jos viereiset tunnit ovat lähes samanhintaisia.
+function etsiJaksotHinnasta(tunnit: Tunti[], pituus: number, taso: Taso): Jaksot {
   const keskihintaAlkaen = (i: number): number =>
     tunnit.slice(i, i + pituus).reduce((s, t) => s + t.price, 0) / pituus
 
@@ -42,13 +65,10 @@ export function etsiJaksot(
   const laajenna = (i: number, kelpaa: (hinta: number) => boolean) => {
     let alku = i
     let loppu = i + pituus - 1
-    const tasot = tunnit.slice(i, i + pituus).map((t) => hintaTaso(t.price, paivanKeskihinta))
-    const kuuluu = ({ price }: Tunti): boolean =>
-      kelpaa(price) && tasot.includes(hintaTaso(price, paivanKeskihinta))
     // Jos kaikki hinnat ovat samat, jaksoa ei pidennetä.
     if (ylin > alin) {
-      while (alku > 0 && kuuluu(tunnit[alku - 1])) alku--
-      while (loppu < tunnit.length - 1 && kuuluu(tunnit[loppu + 1])) loppu++
+      while (alku > 0 && kelpaa(tunnit[alku - 1].price)) alku--
+      while (loppu < tunnit.length - 1 && kelpaa(tunnit[loppu + 1].price)) loppu++
     }
     return { alku, loppu }
   }
@@ -56,23 +76,16 @@ export function etsiJaksot(
   const k = laajenna(kallein, (hinta) => hinta >= ylin - sallittu)
 
   // Sama tunti ei voi olla sekä halvinta että kalleinta: etsitään silloin yksittäisistä tunneista.
-  if (pituus > 1 && ylin > alin && h.alku <= k.loppu && k.alku <= h.loppu) {
-    return etsiJaksot(tunnit, 1, paivanKeskihinta)
+  if (pituus > 1 && h.alku <= k.loppu && k.alku <= h.loppu) {
+    return etsiJaksotHinnasta(tunnit, 1, taso)
   }
 
-  // Laatikko on samaa väriä kuin jakson pylväät. Jos pylväät ovat erivärisiä,
-  // halvin jakso saa niistä halvimman tason ja kallein kalleimman.
-  const jakso = (v: { alku: number; loppu: number }, valitse: (...n: number[]) => number): Jakso => {
-    const tasot = tunnit
-      .slice(v.alku, v.loppu + 1)
-      .map((t) => TASOT.indexOf(hintaTaso(t.price, paivanKeskihinta)))
-    return {
-      ensimmainen: tunnit[v.alku],
-      viimeinen: tunnit[v.loppu],
-      taso: TASOT[valitse(...tasot)],
-    }
-  }
-  return { halvin: jakso(h, Math.min), kallein: jakso(k, Math.max) }
+  const jakso = (v: { alku: number; loppu: number }): Jakso => ({
+    ensimmainen: tunnit[v.alku],
+    viimeinen: tunnit[v.loppu],
+    taso,
+  })
+  return { halvin: jakso(h), kallein: jakso(k) }
 }
 
 // Ovatko kaikki annetut tunnit halpoja? Taso lasketaan koko päivän keskihinnasta kuten pylväissä.
@@ -83,8 +96,8 @@ function kaikkiHalpoja(tunnit: Tunti[], paiva: Tunti[]): boolean {
 
 // Laatikoiden sisältö valitulle päivälle.
 // Kaikki tunnit halpoja -> yksi "Halpaa koko päivän" -laatikko.
-// Tänään: vähintään 3 tuntia jäljellä -> vähintään 2 tunnin jaksot, 2 jäljellä -> yksittäiset tunnit,
-// vain kuluva tunti jäljellä -> ilmoitus päivän viimeisestä tunnista.
+// Muuten halvin ja kallein aika. Tänään mukana ovat vain jäljellä olevat tunnit.
+// Vain kuluva tunti jäljellä -> ilmoitus päivän viimeisestä tunnista.
 export function laatikoidenSisalto(
   valinta: Paiva,
   tanaan: Tunti[],
